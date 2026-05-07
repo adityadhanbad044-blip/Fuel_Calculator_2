@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuel Cost Calculator</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#d9d9d9;
+      padding:20px;
+    }
+
+    .calculator{
+      width:100%;
+      max-width:470px;
+      background:white;
+      border-radius:25px;
+      padding:30px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+      text-align:center;
+    }
+
+    /* Animated Vehicle Icons */
+
+    .top-icons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .top-icons span{
+      display:inline-block;
+      animation:bounce 1.5s infinite;
+    }
+
+    .top-icons span:nth-child(2){
+      animation-delay:0.2s;
+    }
+
+    .top-icons span:nth-child(3){
+      animation-delay:0.4s;
+    }
+
+    @keyframes bounce{
+
+      0%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-12px);
+      }
+
+      100%{
+        transform:translateY(0);
+      }
+
+    }
+
+    /* Heading */
+
+    .simple-title{
+      text-align:center;
+      font-size:36px;
+      font-weight:bold;
+      color:#e60000;
+      margin-bottom:25px;
+    }
+
+    /* Dropdown */
+
+    .mode-select{
+      width:100%;
+      padding:14px;
+      border-radius:14px;
+      border:2px solid #ccc;
+      font-size:16px;
+      margin-bottom:20px;
+      background:#f5f5f5;
+      cursor:pointer;
+    }
+
+    /* Input Fields */
+
+    .input-group{
+      margin-bottom:20px;
+      text-align:left;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      color:#444;
+      font-size:16px;
+      font-weight:bold;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:14px;
+      border:2px solid #ccc;
+      border-radius:14px;
+      font-size:16px;
+      background:#f5f5f5;
+      transition:0.3s;
+    }
+
+    .input-group input:focus{
+      border-color:red;
+      outline:none;
+      background:white;
+      box-shadow:0 0 8px rgba(255,0,0,0.2);
+    }
+
+    /* Buttons */
+
+    .button-group{
+      display:flex;
+      gap:12px;
+    }
+
+    .button-group button{
+      flex:1;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      background:linear-gradient(135deg,#ff0000,#ff4d4d);
+      color:white;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.03);
+    }
+
+    .reset-btn{
+      background:linear-gradient(135deg,#555,#888);
+    }
+
+    .reset-btn:hover{
+      background:linear-gradient(135deg,#444,#666);
+    }
+
+    /* Result Box */
+
+    .result{
+      margin-top:25px;
+      background:#f3f3f3;
+      border-radius:18px;
+      padding:20px;
+      display:none;
+    }
+
+    .result h2{
+      color:red;
+      margin-bottom:15px;
+    }
+
+    .result p{
+      font-size:18px;
+      margin:10px 0;
+      font-weight:bold;
+      color:#333;
+    }
+
+    /* Footer */
+
+    .footer{
+      margin-top:20px;
+      color:#555;
+      font-size:15px;
+      font-weight:bold;
+      line-height:1.8;
+    }
+
+    .designer{
+      color:#ff0000;
+      font-size:22px;
+      font-weight:bold;
+      letter-spacing:2px;
+      text-shadow:0 0 10px rgba(255,0,0,0.5);
+    }
+
+    .lover{
+      color:#333;
+      font-size:17px;
+      font-weight:bold;
+      letter-spacing:2px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="calculator">
+
+    <!-- Animated Icons -->
+
+    <div class="top-icons">
+
+      <span>🏍️</span>
+
+      <span>🚗</span>
+
+      <span>🚚</span>
+
+    </div>
+
+    <!-- Heading -->
+
+    <h1 class="simple-title">
+
+      Fuel Cost Calculator
+
+    </h1>
+
+    <!-- Mode Select -->
+
+    <select class="mode-select" id="mode">
+
+      <option value="distance">
+        📍 Distance → Fuel + Cost
+      </option>
+
+      <option value="fuel">
+        ⛽ Fuel → Distance + Cost
+      </option>
+
+      <option value="budget">
+        💰 Budget → Distance + Fuel
+      </option>
+
+    </select>
+
+    <!-- Main Input -->
+
+    <div class="input-group">
+
+      <label id="mainLabel">
+
+        📍 Total Distance (KM)
+
+      </label>
+
+      <input
+      type="number"
+      id="mainInput"
+      placeholder="Enter distance">
+
+    </div>
+
+    <!-- Mileage -->
+
+    <div class="input-group">
+
+      <label>
+
+        🏍️ Vehicle Mileage (KM/L)
+
+      </label>
+
+      <input
+      type="number"
+      id="mileage"
+      placeholder="Enter mileage">
+
+    </div>
+
+    <!-- Fuel Price -->
+
+    <div class="input-group">
+
+      <label>
+
+        ⛽ Fuel Price (₹/Litre)
+
+      </label>
+
+      <input
+      type="number"
+      id="fuelPrice"
+      placeholder="Enter fuel price">
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="button-group">
+
+      <button onclick="calculateFuel()">
+
+        🚀 Calculate
+
+      </button>
+
+      <button class="reset-btn" onclick="resetCalculator()">
+
+        🔄 Reset
+
+      </button>
+
+    </div>
+
+    <!-- Result -->
+
+    <div class="result" id="resultBox">
+
+      <h2>
+
+        📊 Calculation Result
+
+      </h2>
+
+      <p id="result1"></p>
+
+      <p id="result2"></p>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+      <span class="designer">
+
+        DESIGN BY SHUBHAM
+
+      </span>
+
+      <br>
+
+      <span class="lover">
+
+        MADE BY INDIAN ❤️ BIKE LOVER
+
+      </span>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let mode =
+    document.getElementById("mode");
+
+    let mainLabel =
+    document.getElementById("mainLabel");
+
+    let mainInput =
+    document.getElementById("mainInput");
+
+    /* Change Label */
+
+    mode.addEventListener("change", function(){
+
+      if(mode.value == "distance"){
+
+        mainLabel.innerHTML =
+        "📍 Total Distance (KM)";
+
+        mainInput.placeholder =
+        "Enter distance";
+      }
+
+      else if(mode.value == "fuel"){
+
+        mainLabel.innerHTML =
+        "⛽ Fuel Amount (Litres)";
+
+        mainInput.placeholder =
+        "Enter fuel amount";
+      }
+
+      else{
+
+        mainLabel.innerHTML =
+        "💰 Total Budget (₹)";
+
+        mainInput.placeholder =
+        "Enter budget";
+      }
+
+    });
+
+    /* Calculator */
+
+    function calculateFuel(){
+
+      let value =
+      parseFloat(
+      document.getElementById("mainInput").value);
+
+      let mileage =
+      parseFloat(
+      document.getElementById("mileage").value);
+
+      let fuelPrice =
+      parseFloat(
+      document.getElementById("fuelPrice").value);
+
+      if(value <= 0 ||
+         mileage <= 0 ||
+         fuelPrice <= 0){
+
+        alert("Please enter valid values!");
+
+        return;
+      }
+
+      let result1 = "";
+      let result2 = "";
+
+      /* Distance Mode */
+
+      if(mode.value == "distance"){
+
+        let fuelNeeded =
+        value / mileage;
+
+        let totalCost =
+        fuelNeeded * fuelPrice;
+
+        result1 =
+        "⛽ Petrol Needed: " +
+        fuelNeeded.toFixed(2) +
+        " Litres";
+
+        result2 =
+        "💰 Total Cost: ₹" +
+        totalCost.toFixed(2);
+      }
+
+      /* Fuel Mode */
+
+      else if(mode.value == "fuel"){
+
+        let distance =
+        value * mileage;
+
+        let totalCost =
+        value * fuelPrice;
+
+        result1 =
+        "📍 Distance Covered: " +
+        distance.toFixed(2) +
+        " KM";
+
+        result2 =
+        "💰 Total Cost: ₹" +
+        totalCost.toFixed(2);
+      }
+
+      /* Budget Mode */
+
+      else{
+
+        let fuelPossible =
+        value / fuelPrice;
+
+        let distancePossible =
+        fuelPossible * mileage;
+
+        result1 =
+        "⛽ Fuel You Can Buy: " +
+        fuelPossible.toFixed(2) +
+        " Litres";
+
+        result2 =
+        "📍 Distance You Can Travel: " +
+        distancePossible.toFixed(2) +
+        " KM";
+      }
+
+      document.getElementById("resultBox")
+      .style.display = "block";
+
+      document.getElementById("result1")
+      .innerHTML = result1;
+
+      document.getElementById("result2")
+      .innerHTML = result2;
+    }
+
+    /* Reset Function */
+
+    function resetCalculator(){
+
+      document.getElementById("mainInput").value = "";
+
+      document.getElementById("mileage").value = "";
+
+      document.getElementById("fuelPrice").value = "";
+
+      document.getElementById("resultBox").style.display = "none";
+
+    }
+
+  </script>
+
+</body>
+</html>
